@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>어학 레슨</title>
+<meta name="theme-color" content="#0b5cad">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="어학 레슨">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><h1 id="title">어학 레슨</h1></header>
+<main id="view"><p class="muted center">불러오는 중…</p></main>
+<div id="player" hidden>
+  <div id="pl-text"></div>
+  <div class="pl-btns"><button id="pl-toggle">⏸ 일시정지</button><button id="pl-stop">■ 그만</button></div>
+</div>
+<nav id="tabs">
+  <a href="#/today" data-tab="today"><span>📖</span>오늘</a>
+  <a href="#/list" data-tab="list"><span>📅</span>목록</a>
+  <a href="#/review" data-tab="review"><span>🔁</span>복습</a>
+  <a href="#/me" data-tab="me"><span>📊</span>내 기록</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
