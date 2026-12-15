@@ -20,7 +20,11 @@ async function getIndex() {
   return INDEX;
 }
 async function getLesson(d) {
-  if (!cache[d]) cache[d] = await (await fetch(`data/lessons/${d}.json`)).json();
+  if (!cache[d]) {
+    const r = await fetch(`data/lessons/${d}.json`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('NOT_YET');
+    cache[d] = await r.json();
+  }
   return cache[d];
 }
 
@@ -225,6 +229,10 @@ async function route() {
     else if (h === '#/me') await renderMe();
     else { const idx = await getIndex(); if (idx.length) renderLesson(await getLesson(idx[0].date)); else $view.innerHTML = '<p class="muted center">아직 레슨이 없습니다.</p>'; }
   } catch (err) {
+    if (err.message === 'NOT_YET') {
+      $view.innerHTML = `<div class="card center"><p>이 레슨은 아직 앱에 올라오는 중이에요.<br>1~2분 뒤에 다시 열어 주세요.</p><a class="big-btn sub" href="#/list" style="text-decoration:none">📅 레슨 목록 보기</a></div>`;
+      return;
+    }
     $view.innerHTML = `<div class="card center"><p>불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><p class="muted small">${esc(err.message)}</p></div>`;
   }
 }
