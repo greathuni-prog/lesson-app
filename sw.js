@@ -1,5 +1,5 @@
 // 오프라인 지원: 앱 화면은 미리 저장, 레슨 목록은 항상 최신(네트워크 우선), 레슨·음성은 한 번 열면 저장.
-const VERSION = '2026-12-23';
+const VERSION = '2026-12-24';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data-v1';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
